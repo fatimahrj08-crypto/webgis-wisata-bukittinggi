@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebGIS Objek Wisata Kota Bukittinggi</title>
+
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar Kontrol -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1>WebGIS Wisata Bukittinggi</h1>
+        <p>Pemetaan Destinasi, Fasilitas &amp; Wilayah Administrasi</p>
+      </div>
+
+      <!-- Statistik Ringkas -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-number" id="totalWisata">0</span>
+          <span class="stat-label">Objek Wisata</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="totalFasilitas">0</span>
+          <span class="stat-label">Fasilitas</span>
+        </div>
+      </div>
+
+      <!-- Pencarian -->
+      <div class="control-group">
+        <label for="searchInput">Cari Objek Wisata</label>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Contoh: Jam Gadang, Ngarai, Kapau..."
+        />
+      </div>
+
+      <!-- Filter Kategori & Kecamatan -->
+      <div class="control-row">
+        <div class="control-group">
+          <label for="kategoriFilter">Kategori</label>
+          <select id="kategoriFilter">
+            <option value="all">Semua Kategori</option>
+            <option value="Sejarah & Budaya">Sejarah &amp; Budaya</option>
+            <option value="Alam">Alam</option>
+            <option value="Kuliner & Belanja">Kuliner &amp; Belanja</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="kecamatanFilter">Kecamatan</label>
+          <select id="kecamatanFilter">
+            <option value="all">Semua Kecamatan</option>
+            <option value="Guguk Panjang">Guguk Panjang</option>
+            <option value="Mandiangin Koto Selayan">Mandiangin Koto Selayan</option>
+            <option value="Aur Birugo Tigo Baleh">Aur Birugo Tigo Baleh</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Analisis Radius Fasilitas -->
+      <div class="control-group">
+        <label for="radiusSelect">Radius Fasilitas Terdekat (saat klik wisata)</label>
+        <select id="radiusSelect">
+          <option value="500">500 Meter</option>
+          <option value="1000" selected>1.000 Meter (1 km)</option>
+          <option value="2000">2.000 Meter (2 km)</option>
+        </select>
+        <div id="nearbyInfo" class="nearby-box">
+          Klik salah satu titik wisata di peta untuk melihat fasilitas pendukung di sekitarnya.
+        </div>
+      </div>
+
+      <!-- Toggle Layer -->
+      <div class="control-group">
+        <span class="group-title">Layer Spasial</span>
+        <label class="checkbox-item">
+          <input type="checkbox" id="toggleWisata" checked />
+          <span>Titik Objek Wisata</span>
+        </label>
+        <label class="checkbox-item">
+          <input type="checkbox" id="toggleFasilitas" checked />
+          <span>Fasilitas Pendukung</span>
+        </label>
+        <label class="checkbox-item">
+          <input type="checkbox" id="toggleKecamatan" checked />
+          <span>Batas Kecamatan</span>
+        </label>
+      </div>
+
+      <button id="resetBtn" class="btn-reset">Reset Filter &amp; Tampilan</button>
+
+      <!-- Legenda -->
+      <div class="legend-box">
+        <span class="group-title">Legenda</span>
+        <div class="legend-item">
+          <span class="dot dot-sejarah"></span> Sejarah &amp; Budaya
+        </div>
+        <div class="legend-item">
+          <span class="dot dot-alam"></span> Alam
+        </div>
+        <div class="legend-item">
+          <span class="dot dot-kuliner"></span> Kuliner &amp; Belanja
+        </div>
+        <div class="legend-item">
+          <span class="dot dot-fasilitas"></span> Fasilitas Pendukung
+        </div>
+        <div class="legend-item">
+          <span class="poly-swatch"></span> Batas Kecamatan
+        </div>
+      </div>
+    </aside>
+
+    <!-- Area Peta -->
+    <main class="map-wrapper">
+      <div id="map"></div>
+    </main>
+  </div>
+
+  <!-- Leaflet JS & Turf.js -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    crossorigin=""
+  ></script>
+  <script src="https://unpkg.com/@turf/turf@6/turf.min.js"></script>
+  <!-- Custom JS -->
+  <script src="js/app.js"></script>
+</body>
+</html>
